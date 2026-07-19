@@ -1,28 +1,43 @@
 # Executive Order — President Simulator
 
-A mobile-first political simulation game. Take the oath of office in one of eight real nations and govern week by week: set taxes, push bills through parliament, manage the budget, negotiate with nineteen world powers, survive crises ripped from real geopolitics — the Strait of Hormuz, Gaza, the Taiwan Strait, Ukraine — and face the voters every four years.
+A deep, mobile-first political simulation built with React + Vite. Take the oath in one of eight real nations, write a manifesto, appoint a cabinet, push bills through a parliament that actually votes, set taxes and department budgets, trade and negotiate with nineteen world powers, survive crises ripped from real geopolitics — Hormuz, Gaza, Taiwan, Ukraine — and face the voters every four years.
 
-## Play
+## 🚀 Deploy to Vercel (play in 2 minutes)
 
-No build step, no dependencies. Open `index.html` in any modern browser, or serve the folder:
-
-```bash
-python3 -m http.server 8080
-# then open http://localhost:8080 on your phone or browser
-```
+1. Push this repo to GitHub (already done if you're reading this there).
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import `Political-empire`.
+3. Vercel auto-detects Vite. Just press **Deploy** — no settings needed.
+4. Open the URL on your phone. Add to home screen for the full app feel.
 
 Progress saves automatically to your device (localStorage).
 
-## How the game works
+## Run locally
 
-- **Tap "End Week"** to advance time. Each week the economy ticks: GDP grows or shrinks, inflation and unemployment drift, taxes collect revenue, spending (including debt interest) drains the treasury. Deficits are borrowed automatically.
-- **Office** — your dashboard: approval trend, growth, inflation, unemployment, treasury, stability, reputation, military strength, and the election countdown.
-- **Nation** — set income / corporate / sales tax (hikes cost approval, cuts cost revenue), watch the budget, and send bills to parliament. Bills take weeks to pass and carry yearly upkeep.
-- **World** — relations with 19 powers. Hold summits, send aid, sign trade deals (permanent growth), form alliances, impose or lift sanctions, denounce rivals. Requirements and cooldowns apply.
-- **News** — a wire feed that reacts to everything you do, plus decision briefs: crises with real trade-offs across approval, money, reputation, and foreign relations.
-- **Legacy** — achievements, your presidential record, and a legacy score.
-- **Elections** every 208 weeks, decided by approval, the economy, and stability. Lose, and the memoirs begin. Fall below 8% approval or let stability collapse, and you won't make it that far.
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # production build → dist/
+```
+
+## The game
+
+**Onboarding** — choose your nation (real-world economy, alliances, seat share), your party (Progressive / Unity / Conservative — it changes how parliament votes on your bills), and write a **manifesto** of 3 pledges that voters will judge on election night. Then take the oath.
+
+**Tap "End Week"** to govern. Each week: taxes collect, departments spend, debt accrues interest, GDP/inflation/unemployment drift, bills move through debate, the world reacts.
+
+- **Office** — approval trend, economy dashboard, your seats in the legislature, live manifesto tracker, stability/reputation/military, election countdown.
+- **Nation** —
+  - *Budget*: fund 8 departments from 50% to 150% of baseline (health, welfare, education, defense, infrastructure, police, science, foreign service). Cuts save money and cost outcomes, week by week.
+  - *Taxes*: income / corporate / sales sliders with revenue-vs-approval trade-offs.
+  - *Agenda*: ~30 bills across 16 categories. Each goes to your legislature and faces a **real vote** — forecast shown, decided by your seats, approval and the bill's politics. Spend political capital ⚡ to **whip votes** or **fast-track debate**. Bills can fail. Failed bills can be reintroduced.
+- **World** — 19 powers with live relations and **bilateral trade volumes** that feed your growth. Summits, aid, trade deals, defense pacts, sanctions, denouncements.
+- **Media** — *News Wire* (reactive headlines + breaking ticker) and *Public Pulse* (a social feed of citizens reacting to everything you do, in the national mood).
+- **You** — your **cabinet** of 8 ministers with competence & loyalty (finance affects revenue, foreign affects diplomacy; ministers brief you during crises and star in scandals — reshuffle them at will), manifesto verdicts from past elections, achievements, and your full presidential record.
+- **Crises** — 28 decision briefs drawn from real geopolitics and governing life, delivered as classified Presidential Daily Briefs with cabinet advice attached.
+- **Elections** every 4 years: approval + economy + stability + kept/broken pledges decide your vote share and your new seat count. Political capital ⚡ accrues while you're popular — spend it wisely.
+
+Lose the election, get impeached, or let the republic fracture — then read your legacy score and try again.
 
 ## Tech
 
-Vanilla HTML/CSS/JS in four small files (`js/data.js`, `js/engine.js`, `js/ui.js`, `js/main.js`). Designed for phones (safe-area aware, thumb-reach controls) and perfectly playable on desktop.
+React 18 + Vite, no other runtime dependencies. Mobile-first (safe-area aware, thumb-reach controls), works great on desktop too.

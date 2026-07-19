@@ -6,100 +6,15 @@
 <meta name="theme-color" content="#0b111c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Executive Order — a deep mobile president simulator. Govern, legislate, negotiate, survive re-election.">
 <title>Executive Order — President Simulator</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b111c' stroke='%23c9a85a' stroke-width='5'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23c9a85a'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<!-- ══════════════ TITLE / COUNTRY SELECT ══════════════ -->
-<div id="screen-title" class="screen active">
-  <div class="title-hero">
-    <div class="seal">★</div>
-    <h1 class="game-title">Executive<br>Order</h1>
-    <p class="game-subtitle">A President Simulator</p>
-  </div>
-  <div class="title-actions">
-    <button id="btn-continue" class="btn btn-gold hidden">Resume Presidency</button>
-    <button id="btn-new-game" class="btn btn-outline">New Presidency</button>
-  </div>
-  <p class="title-footnote">Govern. Negotiate. Survive re-election.</p>
-</div>
-
-<div id="screen-setup" class="screen">
-  <header class="setup-header">
-    <button class="back-btn" id="btn-setup-back">‹</button>
-    <h2>Choose Your Nation</h2>
-  </header>
-  <p class="setup-hint">Every nation starts with its real-world economy, alliances and headaches.</p>
-  <div id="country-list" class="country-list"></div>
-  <div class="setup-name">
-    <label for="leader-name">Your name, President…</label>
-    <input id="leader-name" type="text" maxlength="24" placeholder="e.g. Alex Carter" autocomplete="off">
-  </div>
-  <button id="btn-start" class="btn btn-gold btn-block" disabled>Take the Oath of Office</button>
-</div>
-
-<!-- ══════════════ GAME ══════════════ -->
-<div id="screen-game" class="screen">
-  <header class="game-header">
-    <div class="gh-left">
-      <span id="hud-flag" class="hud-flag"></span>
-      <div class="gh-titles">
-        <span id="hud-country" class="hud-country"></span>
-        <span id="hud-date" class="hud-date"></span>
-      </div>
-    </div>
-    <div class="gh-right">
-      <div class="approval-pill" id="approval-pill">
-        <span class="ap-label">Approval</span>
-        <span class="ap-value" id="hud-approval">52%</span>
-      </div>
-    </div>
-  </header>
-
-  <main id="tab-content" class="tab-content"></main>
-
-  <button id="btn-advance" class="advance-btn">
-    <span class="adv-main">End Week</span>
-    <span class="adv-sub" id="adv-week-label">Week 1 · Year 1</span>
-  </button>
-
-  <nav class="tab-bar">
-    <button class="tab-btn active" data-tab="office"><span class="tb-icon">◈</span><span>Office</span></button>
-    <button class="tab-btn" data-tab="nation"><span class="tb-icon">▤</span><span>Nation</span></button>
-    <button class="tab-btn" data-tab="world"><span class="tb-icon">◍</span><span>World</span></button>
-    <button class="tab-btn" data-tab="news"><span class="tb-icon">≣</span><span>News</span><span id="news-dot" class="news-dot hidden"></span></button>
-    <button class="tab-btn" data-tab="legacy"><span class="tb-icon">✦</span><span>Legacy</span></button>
-  </nav>
-</div>
-
-<!-- Decision modal -->
-<div id="modal-decision" class="modal-backdrop hidden">
-  <div class="modal decision-modal">
-    <div class="dm-classified">Presidential Daily Brief · Eyes Only</div>
-    <h3 id="dm-title"></h3>
-    <p id="dm-body"></p>
-    <div id="dm-options" class="dm-options"></div>
-  </div>
-</div>
-
-<!-- Generic sheet modal (country detail, policy detail, election, gameover) -->
-<div id="modal-sheet" class="modal-backdrop hidden">
-  <div class="modal sheet-modal">
-    <div id="sheet-content"></div>
-  </div>
-</div>
-
-<!-- Toast -->
-<div id="toast-wrap" class="toast-wrap"></div>
-
-<script src="js/data.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/main.js"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
